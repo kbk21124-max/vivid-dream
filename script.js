@@ -194,21 +194,20 @@ function toggleTodo(todoId, type) {
         todo.completed = !todo.completed;
         saveGoals();
         renderTodos(type, goal.todos[type]);
-        
-        // 모든 To-do가 완료되었는지 확인
-        checkGoalCompletion(goal);
     }
 }
 
-function checkGoalCompletion(goal) {
-    const allTodos = [...goal.todos.daily, ...goal.todos.weekly, ...goal.todos.monthly];
-    const completedTodos = allTodos.filter(todo => todo.completed);
+function completeGoal() {
+    if (!currentGoalId) return;
     
-    if (allTodos.length > 0 && allTodos.length === completedTodos.length) {
-        goal.completed = true;
-        goal.completedAt = new Date().toISOString();
-        saveGoals();
-        showHome();
+    if (confirm('정말로 이 목표를 달성하시겠습니까?\n\nTo-do list 완료 여부와 관계없이 목표가 보관함으로 이동됩니다.')) {
+        const goal = goals.find(g => g.id === currentGoalId);
+        if (goal) {
+            goal.completed = true;
+            goal.completedAt = new Date().toISOString();
+            saveGoals();
+            showHome();
+        }
     }
 }
 

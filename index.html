@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vivid Dream - 목표 달성을 위한 꿈의 시작</title>
+    <title>Vivid Dream - 당신의 꿈을 현실로 만드는 목표 관리 앱</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -103,43 +103,52 @@
                     </div>
 
                     <div class="todo-sections">
-                        <!-- 하루 목표 -->
+                        <!-- 하루 To-do list -->
                         <div class="todo-section">
                             <div class="section-header">
-                                <h3><i class="fas fa-calendar-day"></i> 하루 목표</h3>
+                                <h3><i class="fas fa-calendar-day"></i> 하루 To-do list</h3>
                                 <button class="btn-add" onclick="addTodo('daily')">
                                     <i class="fas fa-plus"></i>
                                 </button>
                             </div>
                             <div id="daily-todos" class="todo-list">
-                                <!-- 하루 목표들이 여기에 추가됩니다 -->
+                                <!-- 하루 To-do list가 여기에 추가됩니다 -->
                             </div>
                         </div>
 
-                        <!-- 일주일 목표 -->
+                        <!-- 일주일 To-do list -->
                         <div class="todo-section">
                             <div class="section-header">
-                                <h3><i class="fas fa-calendar-week"></i> 일주일 목표</h3>
+                                <h3><i class="fas fa-calendar-week"></i> 일주일 To-do list</h3>
                                 <button class="btn-add" onclick="addTodo('weekly')">
                                     <i class="fas fa-plus"></i>
                                 </button>
                             </div>
                             <div id="weekly-todos" class="todo-list">
-                                <!-- 일주일 목표들이 여기에 추가됩니다 -->
+                                <!-- 일주일 To-do list가 여기에 추가됩니다 -->
                             </div>
                         </div>
 
-                        <!-- 한달 목표 -->
+                        <!-- 한달 To-do list -->
                         <div class="todo-section">
                             <div class="section-header">
-                                <h3><i class="fas fa-calendar-alt"></i> 한달 목표</h3>
+                                <h3><i class="fas fa-calendar-alt"></i> 한달 To-do list</h3>
                                 <button class="btn-add" onclick="addTodo('monthly')">
                                     <i class="fas fa-plus"></i>
                                 </button>
                             </div>
                             <div id="monthly-todos" class="todo-list">
-                                <!-- 한달 목표들이 여기에 추가됩니다 -->
+                                <!-- 한달 To-do list가 여기에 추가됩니다 -->
                             </div>
+                        </div>
+
+                        <!-- 목표 달성 버튼 -->
+                        <div class="goal-completion-section">
+                            <button class="btn-primary goal-complete-btn" onclick="completeGoal()">
+                                <i class="fas fa-trophy"></i>
+                                목표 달성하기
+                            </button>
+                            <p class="goal-completion-note">To-do list 완료 여부와 관계없이 목표를 달성할 수 있습니다.</p>
                         </div>
                     </div>
                 </div>
@@ -166,15 +175,15 @@
     <div id="todo-modal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>새로운 목표 추가</h3>
+                <h3>새로운 To-do 추가</h3>
                 <button class="close-btn" onclick="closeTodoModal()">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
             <form id="todo-form" class="todo-form">
                 <div class="form-group">
-                    <label for="todo-name">목표 이름</label>
-                    <input type="text" id="todo-name" name="todoName" required placeholder="목표를 입력하세요">
+                    <label for="todo-name">To-do 이름</label>
+                    <input type="text" id="todo-name" name="todoName" required placeholder="To-do를 입력하세요">
                 </div>
                 <div class="form-actions">
                     <button type="button" class="btn-secondary" onclick="closeTodoModal()">취소</button>

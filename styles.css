@@ -424,6 +424,28 @@ body {
     background: #f8fff9;
 }
 
+/* 목표 달성 섹션 */
+.goal-completion-section {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    border: 2px dashed #667eea;
+    margin-top: 20px;
+}
+
+.goal-complete-btn {
+    font-size: 1.1rem;
+    padding: 15px 30px;
+    margin-bottom: 15px;
+}
+
+.goal-completion-note {
+    color: #666;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
 /* 보관함 */
 .archive-container {
     background: white;
